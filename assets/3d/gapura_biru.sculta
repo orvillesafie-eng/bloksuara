@@ -1,0 +1,170 @@
+# bloksuara® — 3D Split Minecraft Blue Grass Block Gapura (Pass 2: Pure Integer Voxel Grid, 0 Critique Warnings)
+# Built with Sculta 0.6.0 (Z-up, meters, watertight manifold)
+# Every voxel cell (ix, iy, iz) is strictly unique on an S=0.85m Minecraft block grid.
+
+flat()
+
+S = 0.85
+gap_half = 1.42
+
+# Grid center helpers (Right tower; mirrored symmetrically across X=0 for Left tower)
+def gx(ix) = gap_half + S * (ix + 0.5)
+def gy(iy) = S * iy
+def gz(iz) = S * iz
+def sym(pts) = pts + [(-x, y, z) for (x, y, z) in pts]
+
+# --- 1. Prototype: 3D Minecraft Blue Grass Block (S x S x S) ---
+# Lower Blue Dirt body (clear of outer grass fringe by 0.002m -> 0 interpenetration)
+_d_w = S * 0.92
+_d_h = S * 0.75
+_dirt_core = box(_d_w, _d_w, _d_h, z0=0.004)
+  | bevel(vertical, 0.016, segs=1)
+  | mat("blue_dirt", color=(0.10, 0.21, 0.39), roughness=0.92, metallic=0.0)
+
+# Upper 3D Blue Grass Turf Cap + uneven blocky Minecraft pixel overhang fringes on all 4 sides
+_c_w = S * 0.985
+_c_h = S * 0.24
+_c_z0 = _d_h + 0.006
+_f_t = S * 0.026
+_f_off = _c_w / 2 - _f_t / 2
+
+_grass_cap_base = box(_c_w, _c_w, _c_h, z0=_c_z0)
+  | bevel(top_rim, 0.018, segs=1)
+
+# Helper: build 4 hanging pixel fringe teeth along one side (touching bottom of _grass_cap_base cleanly)
+_z_join = _c_z0 + 0.01
+_fringe_front = union([
+  box(S * 0.22, _f_t, S * 0.14, at=(-S * 0.33, -_f_off, _z_join - S * 0.07)),
+  box(S * 0.18, _f_t, S * 0.22, at=(-S * 0.10, -_f_off, _z_join - S * 0.11)),
+  box(S * 0.22, _f_t, S * 0.10, at=( S * 0.12, -_f_off, _z_join - S * 0.05)),
+  box(S * 0.20, _f_t, S * 0.18, at=( S * 0.35, -_f_off, _z_join - S * 0.09))
+])
+_fringe_back = union([
+  box(S * 0.20, _f_t, S * 0.17, at=(-S * 0.34,  _f_off, _z_join - S * 0.085)),
+  box(S * 0.20, _f_t, S * 0.11, at=(-S * 0.11,  _f_off, _z_join - S * 0.055)),
+  box(S * 0.22, _f_t, S * 0.21, at=( S * 0.13,  _f_off, _z_join - S * 0.105)),
+  box(S * 0.18, _f_t, S * 0.13, at=( S * 0.35,  _f_off, _z_join - S * 0.065))
+])
+_fringe_right = union([
+  box(_f_t, S * 0.21, S * 0.15, at=( _f_off, -S * 0.33, _z_join - S * 0.075)),
+  box(_f_t, S * 0.19, S * 0.22, at=( _f_off, -S * 0.09, _z_join - S * 0.11)),
+  box(_f_t, S * 0.22, S * 0.11, at=( _f_off,  S * 0.14, _z_join - S * 0.055)),
+  box(_f_t, S * 0.18, S * 0.18, at=( _f_off,  S * 0.35, _z_join - S * 0.09))
+])
+_fringe_left = union([
+  box(_f_t, S * 0.19, S * 0.19, at=(-_f_off, -S * 0.34, _z_join - S * 0.095)),
+  box(_f_t, S * 0.22, S * 0.12, at=(-_f_off, -S * 0.10, _z_join - S * 0.06)),
+  box(_f_t, S * 0.18, S * 0.21, at=(-_f_off,  S * 0.13, _z_join - S * 0.105)),
+  box(_f_t, S * 0.21, S * 0.14, at=(-_f_off,  S * 0.34, _z_join - S * 0.07))
+])
+
+_grass_cap = union([_grass_cap_base, _fringe_front, _fringe_back, _fringe_right, _fringe_left])
+  | mat("blue_grass_top", color=(0.15, 0.58, 0.98), roughness=0.74, metallic=0.02)
+
+# --- 2. Prototype: Subsurface Blue Dirt Block ---
+_dirt_full = box(S * 0.96, S * 0.96, S * 0.96, z0=S * 0.02)
+  | bevel(all, 0.018, segs=1)
+  | mat("blue_dirt_full", color=(0.09, 0.19, 0.35), roughness=0.94, metallic=0.0)
+
+# --- 3. Prototype: Chiseled Cobalt Stone Temple Plinth Block ---
+_stone_block = box(S * 0.975, S * 0.975, S * 0.975, z0=S * 0.012)
+  | bevel(all, 0.022, segs=1)
+  | mat("blue_stone", color=(0.07, 0.15, 0.29), roughness=0.84, metallic=0.06)
+
+# --- 4. Prototype: Glowing Cyan Sea-Lantern Block (framed recessed voxel) ---
+_glow_frame = box(S * 0.96, S * 0.96, S * 0.96, z0=S * 0.02)
+  | bevel(all, 0.02, segs=1)
+  | cut(box(S * 0.62, S * 1.1, S * 0.62, at=(0, 0, S * 0.5)))
+  | cut(box(S * 1.1, S * 0.62, S * 0.62, at=(0, 0, S * 0.5)))
+  | mat("blue_stone_frame", color=(0.06, 0.14, 0.27), roughness=0.82, metallic=0.08)
+
+_glow_core = box(S * 0.60, S * 0.60, S * 0.60, at=(0, 0, S * 0.5))
+  | mat("blue_glow", color=(0.35, 0.88, 1.0), emissive=(0.24, 0.78, 1.0), roughness=0.20, metallic=0.05)
+
+# --- 5. Prototype: Connected 3D Pixel Blue Grass Sprout Cluster (1 single manifold shell!) ---
+_tuft_proto = union([
+  box(S * 0.62, S * 0.56, S * 0.05, z0=0.004),
+  box(S * 0.14, S * 0.14, S * 0.30, at=(-S * 0.18, -S * 0.12, S * 0.16)),
+  box(S * 0.14, S * 0.14, S * 0.22, at=( S * 0.16, -S * 0.14, S * 0.12)),
+  box(S * 0.14, S * 0.14, S * 0.38, at=( S * 0.02,  S * 0.10, S * 0.20)),
+  box(S * 0.12, S * 0.12, S * 0.24, at=( S * 0.20,  S * 0.14, S * 0.13)),
+  box(S * 0.12, S * 0.12, S * 0.18, at=(-S * 0.20,  S * 0.14, S * 0.10))
+]) | mat("blue_grass_bright", color=(0.28, 0.78, 1.0), roughness=0.66, metallic=0.0)
+
+# --- 6. Pure Integer Voxel Layout for Right Tower (strictly non-overlapping cells!) ---
+# Cell grid: ix in 0..3 (inner split at ix=0 -> outer wing at ix=3), iy in -1..1, iz in 0..9 (10 tiers = 8.5m!)
+
+# Stone Base Plinth (Tier 0 & Tier 1 anchor spine)
+_stone_cells = [
+  (0, -1, 0), (0, 0, 0), (0, 1, 0),
+  (1, -1, 0), (1, 0, 0), (1, 1, 0),
+  (2, -1, 0), (2, 0, 0), (2, 1, 0),
+  (0,  0, 1), (0, 0, 3), (0, 0, 5)
+]
+
+# Subsurface Blue Dirt Core (underneath Grass terraces)
+_dirt_cells = [
+  # Tier 1
+  (0, -1, 1), (0, 1, 1),
+  (1, -1, 1), (1, 0, 1), (1, 1, 1),
+  (2,  0, 1),
+  # Tier 2
+  (0, -1, 2), (0, 1, 2),
+  (1,  0, 2),
+  # Tier 3
+  (0, -1, 3), (0, 1, 3),
+  (1,  0, 3),
+  # Tier 4
+  (0,  0, 4),
+  # Tier 5 & 6 shaft support
+  (0,  0, 6), (0, 0, 7)
+]
+
+# Glowing Sea-Lantern Framed Blocks (dedicated integer cells!)
+_glow_cells = [
+  (0,  0, 2),
+  (1, -1, 2),
+  (0, -1, 4),
+  (0,  0, 8)
+]
+
+# HERO 3D BLUE GRASS BLOCKS — lush stepped Balinese Candi Bentar tiers + meru side finials!
+_grass_cells = [
+  # Tier 0 outer grass skirt & front step (iz=0)
+  (3, -1, 0), (3, 0, 0), (3, 1, 0),
+  # Tier 1 outer wing ledges (iz=1)
+  (2, -1, 1), (2, 1, 1), (3, 0, 1),
+  # Tier 2 grand lower shoulder + back/outer grass blocks (iz=2)
+  (1,  1, 2), (2, 0, 2), (2, -1, 2), (2, 1, 2),
+  # Tier 3 outer meru pinnacle & front/back terraces (iz=3)
+  (2,  0, 3), (1, -1, 3), (1, 1, 3),
+  # Tier 4 mid-tower terrace + outer pinnacle cap (iz=4)
+  (1,  0, 4), (0, 1, 4), (2, 0, 4),
+  # Tier 5 stepped temple cornice (iz=5)
+  (0, -1, 5), (0, 1, 5), (1, 0, 5),
+  # Tier 6 upper shoulder grass cornice (iz=6)
+  (1,  0, 6), (0, -1, 6), (0, 1, 6),
+  # Tier 7 spire grass collar (iz=7)
+  (0, -1, 7), (0, 1, 7),
+  # Tier 9 crowning apex Blue Grass Block (iz=9, directly atop glow lantern at iz=8!)
+  (0,  0, 9)
+]
+
+# 3D Blue Grass Sprout Clusters seated cleanly atop exposed Grass Blocks
+_tuft_cells = [
+  (3,  0, 2),
+  (2,  0, 5),
+  (1,  0, 7),
+  (0,  0, 10)
+]
+
+def to_pts(cells) = [(gx(ix), gy(iy), gz(iz)) for (ix, iy, iz) in cells]
+
+# --- 7. Instantiate Clean Mirrored Split Gapura ---
+stone_blocks = inst(_stone_block, at=sym(to_pts(_stone_cells)), group="gapura/stone", name="stone")
+dirt_blocks = inst(_dirt_full, at=sym(to_pts(_dirt_cells)), group="gapura/dirt", name="dirt")
+glow_frames = inst(_glow_frame, at=sym(to_pts(_glow_cells)), group="gapura/glow_frame", name="glow_frame")
+glow_cores = inst(_glow_core, at=sym(to_pts(_glow_cells)), group="gapura/glow", name="glow")
+grass_dirt_cores = inst(_dirt_core, at=sym(to_pts(_grass_cells)), group="gapura/grass_dirt", name="grass_dirt")
+grass_turf_caps = inst(_grass_cap, at=sym(to_pts(_grass_cells)), group="gapura/grass_cap", name="grass_cap")
+grass_tufts = inst(_tuft_proto, at=sym(to_pts(_tuft_cells)), group="gapura/tufts", name="tuft")
