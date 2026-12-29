@@ -35,7 +35,7 @@
   --r-pill:999px;
   --frame:10px;
   --gutter:clamp(16px,2.6vw,40px);
-  --space:clamp(88px,9.6vw,148px);
+  --space:clamp(104px,11vw,176px);
   --header:64px;
   --t-giant:clamp(62px,11.2vw,168px);
   --t-h2:clamp(32px,4.2vw,62px);
@@ -46,7 +46,7 @@
   :root[data-theme=light]{color-scheme:light}
   :root[data-theme=dark]{color-scheme:dark}
 }
-@media(min-width:901px)and (max-height:760px){:root{--space:56px}}
+@media(min-width:901px)and (max-height:760px){:root{--space:clamp(92px,12vh,118px)}}
 *,*:before,*:after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--header)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-text);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -65,7 +65,7 @@ main>section{position:relative;overflow-x:clip;scroll-margin-top:calc(var(--head
 .h2{font-family:var(--font-display);font-weight:600;font-size:var(--t-h2);line-height:1;letter-spacing:-.05em;overflow-wrap:break-word}
 .reg{font-size:.36em;vertical-align:top;position:relative;top:.16em;margin-left:.08em;letter-spacing:0}
 .dot:after{content:"";display:inline-block;width:.16em;height:.16em;border-radius:50%;background:currentColor;margin-left:.035em;vertical-align:baseline}
-.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:24px 48px;align-items:end;margin-bottom:clamp(24px,3.2vw,48px)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:24px 48px;align-items:end;margin-bottom:clamp(32px,4vw,60px)}
 .sec-head:has(>:only-child){grid-template-columns:minmax(0,1fr)}
 .sec-lede{color:var(--muted);max-width:36ch;font-size:16px}
 
@@ -107,12 +107,13 @@ main>section{position:relative;overflow-x:clip;scroll-margin-top:calc(var(--head
 @media(hover:hover){.chip[aria-pressed=false]:hover{background:var(--ink);color:var(--bg)}}
 
 /* Header */
-.site-header{position:fixed;inset:0 0 auto;z-index:50;height:var(--header);display:flex;align-items:center;justify-content:space-between;gap:24px;padding-inline:calc(var(--gutter) + var(--frame));background:var(--bg);transition:transform .5s var(--ease),z-index 0s .45s}
+.site-header{position:fixed;inset:0 0 auto;z-index:50;height:var(--header);display:flex;align-items:center;justify-content:space-between;gap:24px;padding-inline:calc(var(--gutter) + var(--frame));background:var(--bg);transition:transform .32s var(--ease),z-index 0s .3s}
 .site-header.is-hidden{transform:translateY(-100%)}
-.site-header.is-open{z-index:70;transform:none;transition:transform .5s var(--ease)}
-.logo{font-family:var(--font-display);font-weight:600;font-size:23px;line-height:.9;letter-spacing:-.058em;white-space:nowrap}
-.nav{display:flex;gap:clamp(18px,2.6vw,40px);font-size:15px;font-weight:500}
-.nav a{white-space:nowrap}
+.site-header.is-open{z-index:70;transform:none;transition:transform .32s var(--ease)}
+.logo{display:inline-flex;align-items:center;min-height:44px;font-family:var(--font-display);font-weight:600;font-size:23px;line-height:.9;letter-spacing:-.058em;white-space:nowrap}
+.nav{display:flex;align-items:center;gap:clamp(14px,2.2vw,34px);font-size:15px;font-weight:500}
+.nav a{white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.nav .link:after{bottom:8px}
 .header-end{display:flex;align-items:center;gap:10px}
 .menu-btn{display:none;width:44px;height:44px;border-radius:50%;place-items:center}
 .menu-lines{position:relative;width:26px;height:8px}
@@ -135,10 +136,10 @@ main>section{position:relative;overflow-x:clip;scroll-margin-top:calc(var(--head
 .hero{display:block;padding:0;min-height:0}
 .hero-stage{position:relative;min-height:100svh;display:flex;flex-direction:column;padding:var(--header) var(--frame) var(--frame);overflow:clip}
 .motion .hero{height:calc(100svh + 185vh)}
-.motion .hero-stage{position:sticky;top:0;height:100svh;z-index:55;pointer-events:none}
+.motion .hero-stage{position:sticky;top:0;height:100svh;z-index:10;pointer-events:none}
 @media(max-height:640px){.motion .hero{height:auto}.motion .hero-stage{position:relative;height:auto}.motion:has([data-flight-from]) [data-flight-to]{opacity:1}}
 .hero-stage a,.hero-stage button{pointer-events:auto}
-.hero-frame{position:absolute;inset:var(--header) var(--frame) var(--frame);border-radius:var(--r-xl);overflow:hidden;background:var(--panel)}
+.hero-frame{position:absolute;inset:var(--header) var(--frame) var(--frame);z-index:1;border-radius:var(--r-xl);overflow:hidden;background:var(--panel)}
 .hero-photo{position:absolute;inset:0;transform-origin:50% 44%}
 .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;background:var(--panel)}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in oklab,var(--panel) 58%,transparent),color-mix(in oklab,var(--panel) 22%,transparent) 42%,transparent 74%)}
@@ -155,16 +156,16 @@ main>section{position:relative;overflow-x:clip;scroll-margin-top:calc(var(--head
 @media(max-height:640px){.motion .hero-arrive{display:none}}
 .hero-arrive .title{font-size:clamp(46px,8.8vw,144px)}
 .hero-arrive-sub{font-size:clamp(19px,1.6vw,23px);font-weight:500;letter-spacing:-.025em;max-width:34ch}
-.hero-gate{position:absolute;inset:var(--header) var(--frame) var(--frame);z-index:61;overflow:hidden;border-radius:var(--r-xl);pointer-events:none}
+.hero-gate{position:absolute;inset:var(--header) var(--frame) var(--frame);z-index:3;overflow:hidden;border-radius:var(--r-xl);pointer-events:none}
 #gerbang{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .55s var(--ease)}
 .hero-gate.is-ready #gerbang{opacity:1}
 .hero-gate-shade{position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(0deg,color-mix(in oklab,var(--panel) 76%,transparent),color-mix(in oklab,var(--panel) 34%,transparent) 48%,transparent)}
-.hero-inner{position:static;flex:1;display:flex;flex-direction:column;padding:clamp(20px,2.6vw,36px);color:var(--on-panel)}
-.hero-top{container-type:inline-size;position:relative;z-index:60;display:flex;flex-direction:column}
-.wordmark{position:relative;z-index:60;align-self:center;width:fit-content;font-family:var(--font-display);font-weight:600;font-size:min(calc(100cqw / var(--len) * 2.8),48vh);line-height:.9;letter-spacing:-.058em;white-space:nowrap;transform-origin:0 0;pointer-events:none}
+.hero-inner{position:absolute;inset:var(--header) var(--frame) var(--frame);z-index:2;border-radius:var(--r-xl);overflow:hidden;display:flex;flex-direction:column;padding:clamp(20px,2.6vw,36px);color:var(--on-panel)}
+.hero-top{container-type:inline-size;position:relative;display:flex;flex-direction:column}
+.wordmark{position:relative;align-self:center;width:fit-content;font-family:var(--font-display);font-weight:600;font-size:min(calc(100cqw / var(--len) * 2.8),48vh);line-height:.9;letter-spacing:-.058em;white-space:nowrap;transform-origin:50% 45%;pointer-events:none}
 .wordmark .reg{position:absolute;left:100%;top:.16em}
 .hero-studio{align-self:center;font-family:var(--font-display);font-weight:600;font-size:clamp(22px,2.5vw,38px);line-height:1;letter-spacing:-.045em;margin-top:.14em}
-.hero-marks{position:relative;z-index:62;display:flex;justify-content:space-between;margin:auto 0 clamp(18px,3.6vh,40px);padding-top:18px;color:var(--panel-muted)}
+.hero-marks{position:relative;z-index:62;display:flex;justify-content:space-between;margin:auto 0;padding-top:18px;color:var(--panel-muted)}
 .hero-marks i{position:relative;width:15px;height:15px}
 .hero-marks i:before,.hero-marks i:after{content:"";position:absolute;background:currentColor}
 .hero-marks i:before{left:7px;top:0;width:1px;height:15px}
@@ -183,8 +184,8 @@ main>section{position:relative;overflow-x:clip;scroll-margin-top:calc(var(--head
 @media(max-height:640px)and (min-width:901px){.hero-marks{display:none}.hero-studio{font-size:23px;margin-top:.18em}}
 
 /* 2. Tentang Tim — Exact Gapura 4fr/8fr Parallax + Scrubbed [data-ink] */
-.about{padding-block:calc(var(--space)*.68)}
-.about-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,88px);align-items:start}
+.about{padding-block:var(--space)}
+.about-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,88px);align-items:center}
 .about-photo{border-radius:var(--r-md);overflow:hidden;aspect-ratio:3/4;background:var(--shade)}
 .about-photo img{width:100%;height:100%;object-fit:cover}
 .about-text{font-family:var(--font-display);font-size:clamp(28px,3.5vw,52px);line-height:1.08;letter-spacing:-.045em;font-weight:500}
@@ -195,9 +196,9 @@ main>section{position:relative;overflow-x:clip;scroll-margin-top:calc(var(--head
 @media(max-width:760px){.about-grid{grid-template-columns:1fr}.about-photo{width:68%;aspect-ratio:4/5}}
 
 /* 3. Portofolio — Vertical 9:16 Short Video Showcase (Reels / Shorts / TikTok) + Lead Split + 4-Col Shorts Deck + Inline Vertical Player & Fallback (PORT-1..5) */
-.hari{padding-block:calc(var(--space)*.64);border-top:1px solid var(--line);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M11 8v6M8 11h6' stroke='%230e2447' stroke-opacity='.12' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E")}
+.hari{padding-block:calc(var(--space)*.92);border-top:1px solid var(--line);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M11 8v6M8 11h6' stroke='%230e2447' stroke-opacity='.12' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E")}
 :root[data-theme=dark] .hari{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M11 8v6M8 11h6' stroke='%2338bdf8' stroke-opacity='.14' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E")}
-.momen-daftar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,1.8vw,26px);align-items:start}
+.momen-daftar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:clamp(28px,3.2vw,46px);column-gap:clamp(16px,1.8vw,26px);align-items:start}
 .momen{display:grid;gap:14px;min-width:0}
 .momen[data-slot="lead"]{grid-column:1 / -1;grid-template-columns:clamp(240px,24vw,310px) minmax(0,1fr);gap:clamp(22px,3vw,48px);align-items:center;padding:clamp(18px,2.4vw,32px);border-radius:var(--r-xl);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
 .momen.is-hidden{display:none}
@@ -211,8 +212,7 @@ main>section{position:relative;overflow-x:clip;scroll-margin-top:calc(var(--head
 .reel-lightbox[open]{display:grid;place-items:center;animation:sobek .32s var(--ease) both}
 .lightbox__frame{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px;width:min(100%,420px);max-height:calc(100dvh - 48px);transition:width .25s var(--ease)}
 .lightbox__frame--landscape{width:min(100%,920px)}
-.lightbox__bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.lightbox__counter{font-family:var(--font-display);font-size:15px;font-weight:600;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:var(--accent)}
+.lightbox__bar{display:flex;align-items:center;justify-content:flex-end;gap:12px}
 .lightbox__close{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;height:44px;padding:0 14px;background:var(--panel);color:var(--on-panel);box-shadow:inset 0 0 0 1px var(--panel-line);border-radius:var(--r-sm);font-size:14px;font-weight:600;transition:background-color .25s var(--ease),color .25s var(--ease)}
 .lightbox__close svg{width:14px;height:14px;flex:none}
 @media(hover:hover){.lightbox__close:hover{background:var(--accent);color:var(--on-accent);box-shadow:none}}
@@ -246,7 +246,7 @@ main>section{position:relative;overflow-x:clip;scroll-margin-top:calc(var(--head
 }
 
 /* 4. Tim & Gaya Produksi — Exact Gapura .helai-daftar Expanding Hanging Strips */
-.kain-bab{padding-block:calc(var(--space)*.64)}
+.kain-bab{padding-block:calc(var(--space)*.92)}
 .helai-daftar{--pita:clamp(112px,11vw,190px);--sela:clamp(8px,.9vw,16px);--t:clamp(310px,46svh,450px);container-type:inline-size;position:relative;display:flex;gap:var(--sela)}
 .helai-daftar:before{content:"";position:absolute;z-index:3;inset:-2px -6px auto;height:4px;border-radius:var(--r-pill);background:var(--ink)}
 .helai-daftar li{position:relative;flex:0 1 var(--pita);transition:flex-grow .8s var(--ease)}
@@ -285,7 +285,7 @@ main>section{position:relative;overflow-x:clip;scroll-margin-top:calc(var(--head
 }
 
 /* 5. Anatomi Trailer — Exact Gapura .cn-grid 3-Col Focal Inspector */
-.cn-bab{padding-block:calc(var(--space)*.62)}
+.cn-bab{padding-block:calc(var(--space)*.9)}
 .cn-grid{display:grid;grid-template:minmax(0,1fr)/minmax(0,2fr) minmax(0,5.8fr) minmax(0,3.8fr);gap:clamp(12px,1.4vw,20px);min-height:clamp(370px,52svh,510px)}
 .cn-kecil{display:grid;grid-template-rows:1fr 1fr;gap:inherit}
 .cn-kecil figure{position:relative;border-radius:var(--r-md);overflow:hidden;background:var(--shade)}
@@ -304,51 +304,123 @@ main>section{position:relative;overflow-x:clip;scroll-margin-top:calc(var(--head
 .cn-langkah .is-on p{padding-bottom:14px}
 @media(max-width:900px){.cn-grid{grid-template:none/1fr;min-height:0}.cn-kecil{grid-template:1fr/1fr 1fr;height:150px}}
 
-/* 6. Alur Kerja 4 Tahap Utuh — Exact Gapura .rasa-baris Circular Reveal (ALUR-1..4) */
-.rasa{padding-block:calc(var(--space)*.62)}
-.rasa-baris{position:relative;display:grid;grid-template:100%/auto minmax(0,1fr) minmax(0,340px);align-items:center;gap:clamp(18px,3vw,48px);min-height:clamp(124px,12vw,186px);padding:18px var(--gutter);border-top:1px solid var(--line)}
-.rasa-baris:last-child{border-bottom:1px solid var(--line)}
-.rasa-nama{font-family:var(--font-display);font-weight:600;font-size:clamp(34px,5vw,82px);line-height:.95;letter-spacing:-.055em;opacity:.48;transition:opacity .5s}
-.rasa-nama small{font-size:.34em;vertical-align:top;margin-right:10px;color:var(--accent);letter-spacing:0;font-variant-numeric:tabular-nums}
-.rasa-ket{color:var(--muted);text-align:right;font-size:16px;line-height:1.42}
-.rasa-foto{justify-self:center;aspect-ratio:1;width:clamp(92px,10vw,152px);border-radius:50%;overflow:hidden;clip-path:circle(0);transition:clip-path .8s var(--ease)}
-.rasa-foto img{width:100%;height:100%;object-fit:cover;transform:rotate(-50deg) scale(1.2);transition:transform 1s var(--ease)}
-.rasa-baris.is-on .rasa-nama{opacity:1}
-.rasa-baris.is-on .rasa-foto{clip-path:circle(50%)}
-.rasa-baris.is-on img{transform:none}
-@media(max-width:900px){
-  .rasa-baris{grid-template:auto auto/minmax(0,1fr) 92px;gap:8px 16px}
-  .rasa-nama{font-size:clamp(26px,7.5vw,44px);opacity:1}
-  .rasa-foto{grid-row:1/3;grid-column:2;width:92px;clip-path:circle(50%)}
-  .rasa-foto img{transform:none}
-  .rasa-ket{text-align:left;font-size:15px}
+/* 6. Alur Kerja 4 Tahap Utuh — Horizontal Prismarine Trajectory & Architectural Cards (ALUR-1..4) */
+.steps{padding-block:calc(var(--space)*.92)}
+.steps__wrap{position:relative;padding:clamp(22px,2.8vw,38px) var(--gutter) clamp(16px,2vw,28px);isolation:isolate}
+.steps__wrap:before{content:"";position:absolute;inset:-28px 0;z-index:-2;pointer-events:none;background:radial-gradient(46% 62% at 84% 48%,color-mix(in oklab,var(--accent) 16%,transparent),transparent 72%),radial-gradient(40% 56% at 16% 52%,color-mix(in oklab,var(--panel) 8%,transparent),transparent 72%)}
+:root[data-theme=dark] .steps__wrap:before{background:radial-gradient(46% 62% at 84% 48%,rgba(56,189,248,.14),transparent 72%),radial-gradient(40% 56% at 16% 52%,rgba(29,78,216,.16),transparent 72%)}
+.steps__wrap:after{content:"";position:absolute;inset:-12px 0;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M12 9v6M9 12h6' stroke='%230e2447' stroke-opacity='.11' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");-webkit-mask-image:radial-gradient(ellipse 68% 66% at 52% 48%,#000 14%,transparent 76%);mask-image:radial-gradient(ellipse 68% 66% at 52% 48%,#000 14%,transparent 76%)}
+:root[data-theme=dark] .steps__wrap:after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M12 9v6M9 12h6' stroke='%2338bdf8' stroke-opacity='.15' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+.steps__line{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
+.steps__rail{fill:none;stroke:color-mix(in oklab,var(--ink) 16%,transparent);stroke-width:1.5;stroke-dasharray:4 6;stroke-linecap:round}
+:root[data-theme=dark] .steps__rail{stroke:rgba(147,197,253,.22)}
+.steps__glow{fill:none;stroke:url(#steps-beam-grad);stroke-width:9;stroke-linecap:round;opacity:.22}
+:root[data-theme=dark] .steps__glow{opacity:.32}
+.steps__beam{fill:none;stroke:url(#steps-beam-grad);stroke-width:2.5;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(56,189,248,.42))}
+.steps__spark{opacity:0;transition:opacity .25s var(--ease)}
+.steps__spark.is-active{opacity:1}
+.steps__spark-halo{fill:rgba(56,189,248,.28)}
+.steps__spark-core{fill:#38bdf8;stroke:#f0f6ff;stroke-width:1.6}
+.steps__list{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,1.9vw,26px);align-items:stretch}
+.step{display:flex;flex-direction:column;min-width:0}
+.step__anchor{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding-left:20px}
+.step__node{position:relative;z-index:2;display:grid;place-items:center;width:40px;height:40px;border-radius:var(--r-sm);background:var(--surface);color:var(--muted);border:1.5px solid var(--line);box-shadow:0 8px 20px -12px rgba(15,27,45,.28);transition:border-color .4s var(--ease),background-color .4s var(--ease),color .4s var(--ease),box-shadow .4s var(--ease)}
+.step__node svg{width:17px;height:17px;flex:none}
+.step__stem{width:1.5px;height:22px;margin-left:19.25px;background:linear-gradient(180deg,color-mix(in oklab,var(--ink) 20%,transparent),color-mix(in oklab,var(--ink) 6%,transparent));transition:background .4s var(--ease)}
+.step.is-lit .step__node{border-color:var(--accent);color:#1d4ed8;box-shadow:0 0 0 4px color-mix(in oklab,var(--accent) 18%,transparent),0 10px 22px -10px rgba(14,36,71,.28)}
+:root[data-theme=dark] .step.is-lit .step__node{color:var(--accent);background:#0f203a;box-shadow:0 0 0 4px rgba(56,189,248,.16),0 0 22px rgba(56,189,248,.24)}
+.step.is-lit .step__stem{background:linear-gradient(180deg,var(--accent),color-mix(in oklab,var(--accent) 16%,transparent))}
+.step--peak.is-lit .step__node,:root[data-theme=dark] .step--peak.is-lit .step__node{background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:0 0 0 5px color-mix(in oklab,var(--accent) 26%,transparent),0 12px 28px -8px rgba(56,189,248,.55)}
+.step__card{position:relative;flex:1;display:flex;flex-direction:column;min-height:244px;padding:clamp(20px,2vw,26px);border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--line);box-shadow:0 14px 34px -22px rgba(15,27,45,.18);transition:transform .4s var(--ease),border-color .4s var(--ease),box-shadow .4s var(--ease)}
+:root[data-theme=dark] .step__card{background:linear-gradient(180deg,color-mix(in oklab,var(--surface) 92%,#1b3152),var(--surface));box-shadow:inset 0 1px 0 rgba(240,246,255,.07),0 20px 40px -26px rgba(0,0,0,.62)}
+.step__card:before{content:"";position:absolute;left:20px;right:20px;top:-1px;height:1.5px;border-radius:var(--r-pill);background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0;transition:opacity .4s var(--ease)}
+.step.is-lit .step__card{border-color:color-mix(in oklab,var(--accent) 34%,var(--line))}
+.step.is-lit .step__card:before{opacity:.75}
+.step--peak .step__card{background:linear-gradient(155deg,#133468 0%,var(--panel) 62%,#0a1932 100%);color:var(--on-panel);border-color:color-mix(in oklab,var(--accent) 44%,var(--panel-line));box-shadow:inset 0 1px 0 rgba(147,197,253,.24),0 22px 46px -22px rgba(14,36,71,.48)}
+:root[data-theme=dark] .step--peak .step__card{background:linear-gradient(155deg,#163c78 0%,#0e2447 64%,#0a1830 100%);border-color:rgba(56,189,248,.52);box-shadow:inset 0 1px 0 rgba(147,197,253,.24),0 24px 48px -20px rgba(56,189,248,.24)}
+.step--peak .step__card:before{opacity:.95}
+.step__top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.step__idx{font-family:var(--font-display);font-weight:600;font-size:clamp(32px,2.8vw,44px);line-height:.88;letter-spacing:-.06em;font-variant-numeric:tabular-nums;color:color-mix(in oklab,var(--ink) 24%,transparent);transition:color .4s var(--ease)}
+.step.is-lit .step__idx{color:#1d4ed8}
+:root[data-theme=dark] .step.is-lit .step__idx{color:var(--accent)}
+.step--peak .step__idx,.step--peak.is-lit .step__idx{color:var(--accent)}
+.step__tag{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-variant-numeric:tabular-nums}
+.step--peak .step__tag{color:var(--emas)}
+.step h3{margin-top:16px;font-family:var(--font-display);font-weight:600;font-size:clamp(20px,1.65vw,25px);line-height:1.12;letter-spacing:-.038em;color:var(--ink)}
+.step--peak h3{color:var(--on-panel)}
+.step p{margin-top:10px;padding-bottom:18px;font-size:15px;line-height:1.56;color:var(--muted)}
+.step--peak p{color:var(--panel-muted)}
+.step__meter{position:relative;height:3px;margin-top:auto;border-radius:var(--r-pill);background:color-mix(in oklab,var(--ink) 9%,transparent);overflow:hidden}
+.step--peak .step__meter{background:rgba(240,246,255,.16)}
+.step__meter span{display:block;height:100%;width:var(--p,25%);border-radius:inherit;background:linear-gradient(90deg,#2563eb,var(--accent));transform-origin:left;transform:scaleX(.25);transition:transform .6s var(--ease)}
+.step--peak .step__meter span{background:linear-gradient(90deg,var(--accent),var(--emas))}
+.step.is-lit .step__meter span{transform:scaleX(1)}
+@media(hover:hover){
+  .step:hover .step__card{transform:translateY(-5px);border-color:color-mix(in oklab,var(--accent) 58%,var(--line));box-shadow:0 22px 42px -22px rgba(14,36,71,.28)}
+  :root[data-theme=dark] .step:hover .step__card{box-shadow:inset 0 1px 0 rgba(147,197,253,.18),0 24px 46px -22px rgba(56,189,248,.18)}
+  .step:hover .step__card:before{opacity:1}
+  .step:hover .step__node{border-color:var(--accent);box-shadow:0 0 0 5px color-mix(in oklab,var(--accent) 20%,transparent)}
+}
+@media(max-width:960px){
+  .steps__wrap{padding-block:12px}
+  .steps__list{grid-template-columns:1fr;row-gap:22px}
+  .step{margin-block-start:0;display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;align-items:start}
+  .step__anchor{padding-left:0;padding-top:16px;flex-direction:row;align-items:center}
+  .step__stem{width:16px;height:1.5px;margin-left:0;background:linear-gradient(90deg,var(--accent),color-mix(in oklab,var(--accent) 16%,transparent))}
+  .step__card{min-height:0}
 }
 
-/* 7. Siapkan Brief Singkat — Exact Gapura .kal-panel Deep Cobalt Band + Interactive SVG Dial */
-.kal{padding-block:calc(var(--space)*.55)}
-.kal-panel{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.1fr) minmax(0,.7fr);gap:clamp(22px,3vw,48px);align-items:center;margin-inline:var(--gutter);padding:clamp(28px,3.4vw,52px) clamp(20px,3vw,44px);border-radius:var(--r-xl);background:var(--panel);color:var(--on-panel);overflow:hidden}
-.kal-lede{margin-top:16px;max-width:44ch;color:var(--panel-muted);font-size:16px}
-.kal-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+/* 7. Siapkan Brief Singkat — Compact 2-Col Deep Cobalt Band + 2-Mode Kinetic Prismarine Orbital Ring */
+.kal{padding-block:calc(var(--space)*.82)}
+.kal-panel{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,3.6vw,56px);align-items:center;margin-inline:var(--gutter);padding:clamp(32px,4vw,58px) clamp(28px,5vw,76px);border-radius:var(--r-xl);background:var(--panel);color:var(--on-panel);overflow:hidden}
+.kal-panel:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M12 9v6M9 12h6' stroke='%2338bdf8' stroke-opacity='.14' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");-webkit-mask-image:radial-gradient(circle 420px at 74% 50%,#000 12%,transparent 76%);mask-image:radial-gradient(circle 420px at 74% 50%,#000 12%,transparent 76%)}
+.kal-copy{display:flex;flex-direction:column;align-items:flex-start}
+.kal-lede{margin-top:16px;max-width:52ch;color:var(--panel-muted);font-size:16px}
+.kal-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .kal-chips .chip{background:color-mix(in oklab,var(--on-panel) 10%,transparent);color:var(--on-panel);box-shadow:inset 0 0 0 1px var(--panel-line)}
 .kal-chips .chip[aria-pressed=true]{background:var(--accent);color:var(--on-accent);box-shadow:none}
-.kal-hasil{margin-top:20px;padding-top:16px;border-top:1px solid var(--panel-line)}
-.kal-hasil strong{display:block;font-family:var(--font-display);font-size:23px;letter-spacing:-.035em;color:var(--accent)}
-.kal-hasil p{margin-top:6px;color:var(--panel-muted);font-size:15px;max-width:44ch}
-.kal-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.kal-roda{position:relative;aspect-ratio:1;width:min(100%,420px);justify-self:center}
-#roda{width:100%;height:100%;overflow:visible;transition:transform .9s var(--ease)}
-#roda text{font:600 16px var(--font-text);fill:var(--on-panel);dominant-baseline:middle}
-#roda .raya{fill:var(--accent)}
-.kal-jarum{pointer-events:none;position:absolute;left:50%;top:-10px;width:2px;height:19%;margin-left:-1px;background:var(--accent)}
-.kal-tengah{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;color:var(--panel-muted)}
-.kal-tengah b{font-family:var(--font-display);font-weight:600;font-size:clamp(44px,4.6vw,74px);line-height:.9;letter-spacing:-.06em;color:var(--on-panel);font-variant-numeric:tabular-nums}
-.kal-tengah span{font-size:14px;margin-top:4px}
-.kal-foto img{width:100%;height:clamp(240px,36svh,380px);object-fit:cover;border-radius:var(--r-md)}
-.kal-foto figcaption{margin-top:10px;font-size:14px;color:var(--panel-muted)}
-@media(max-width:980px){.kal-panel{grid-template-columns:1fr}.kal-roda{width:min(86%,320px)}}
+.kal-hasil{width:100%;max-width:600px;margin-top:22px;padding:18px 22px;border-radius:var(--r-md);background:color-mix(in oklab,var(--on-panel) 6%,var(--panel));border:1px solid var(--panel-line)}
+.kal-hasil strong{display:block;font-family:var(--font-display);font-size:21px;letter-spacing:-.035em;color:var(--accent);line-height:1.2}
+.kal-points{display:grid;gap:8px;margin-top:12px}
+.kal-points li{display:flex;align-items:flex-start;gap:10px;font-size:14.5px;line-height:1.45;color:var(--panel-muted)}
+.kal-points li:before{content:"";flex:none;width:6px;height:6px;margin-top:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px rgba(56,189,248,.6)}
+.kal-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.kal-roda{position:relative;aspect-ratio:1;width:min(100%,440px);justify-self:center;display:grid;place-items:center;perspective:900px}
+.kal-roda:before{content:"";position:absolute;inset:8%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(56,189,248,.22) 0%,rgba(37,99,235,.09) 46%,transparent 72%);transition:transform .8s var(--ease),opacity .8s var(--ease)}
+.kal-roda[data-mode=hosting]:before{background:radial-gradient(circle,rgba(147,197,253,.24) 0%,rgba(56,189,248,.11) 46%,transparent 72%);transform:scale(1.06)}
+.kal-stage{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .45s var(--ease)}
+.kal-orbit-3d{position:absolute;inset:15%;border-radius:50%;border:1px solid rgba(147,197,253,.26);box-shadow:0 0 22px rgba(56,189,248,.12);pointer-events:none;transform:rotateX(66deg) rotateZ(-26deg);transition:transform .95s var(--ease),border-color .6s var(--ease)}
+.kal-roda[data-mode=hosting] .kal-orbit-3d{transform:rotateX(66deg) rotateZ(26deg);border-color:rgba(56,189,248,.42)}
+.kal-orbit-3d:after{content:"";position:absolute;left:50%;top:-4px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+#roda{position:relative;z-index:2;width:100%;height:100%;overflow:visible}
+#roda .roda-ticks-cw{transform-origin:190px 190px;animation:roda-spin 52s linear infinite}
+#roda .roda-inner-ccw{transform-origin:190px 190px;animation:roda-spin 36s linear infinite reverse}
+#roda .roda-rotor{transform-origin:190px 190px;transform:rotate(0deg);transition:transform .85s var(--ease)}
+.kal-roda[data-mode=hosting] #roda .roda-rotor{transform:rotate(180deg)}
+#roda .roda-pulse{transform-origin:190px 190px;animation:roda-pulse 3.4s ease-in-out infinite}
+#roda .roda-emblem{transform-origin:190px 190px;transition:opacity .45s var(--ease),transform .55s var(--ease)}
+#roda .roda-emblem--host{opacity:0;transform:scale(.76) rotate(18deg)}
+.kal-roda[data-mode=hosting] #roda .roda-emblem--mc{opacity:0;transform:scale(.76) rotate(-18deg)}
+.kal-roda[data-mode=hosting] #roda .roda-emblem--host{opacity:1;transform:scale(1) rotate(0deg)}
+#roda .roda-bar{transform-box:fill-box;transform-origin:center bottom;animation:roda-wave 1.5s ease-in-out infinite alternate}
+#roda .roda-bar:nth-child(2){animation-delay:-.35s}
+#roda .roda-bar:nth-child(3){animation-delay:-.7s}
+#roda .roda-bar:nth-child(4){animation-delay:-.2s}
+#roda .roda-bar:nth-child(5){animation-delay:-.55s}
+.kal-pole{position:absolute;left:50%;z-index:4;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:var(--r-pill);background:color-mix(in oklab,var(--panel) 84%,#071326);border:1px solid var(--panel-line);color:var(--panel-muted);font-family:var(--font-display);font-size:13px;font-weight:600;letter-spacing:.03em;white-space:nowrap;transition:background-color .35s var(--ease),border-color .35s var(--ease),color .35s var(--ease),box-shadow .35s var(--ease)}
+.kal-pole--top{top:-4px}
+.kal-pole--bot{bottom:-4px}
+.kal-pole i{width:7px;height:7px;border-radius:50%;background:rgba(240,246,255,.32);transition:background-color .35s var(--ease),box-shadow .35s var(--ease)}
+.kal-pole.is-on{background:color-mix(in oklab,var(--accent) 18%,#0c2348);border-color:var(--accent);color:var(--on-panel);box-shadow:0 0 22px rgba(56,189,248,.28)}
+.kal-pole.is-on i{background:var(--accent);box-shadow:0 0 10px var(--accent)}
+@media(hover:hover){.kal-pole:hover{border-color:rgba(147,197,253,.55);color:var(--on-panel)}}
+@keyframes roda-spin{to{transform:rotate(360deg)}}
+@keyframes roda-pulse{0%,100%{transform:scale(.95);opacity:.38}50%{transform:scale(1.06);opacity:.82}}
+@keyframes roda-wave{0%{transform:scaleY(.35)}100%{transform:scaleY(1)}}
+@media(max-width:980px){.kal-panel{grid-template-columns:1fr}.kal-panel:before{-webkit-mask-image:radial-gradient(circle 280px at 50% 78%,#000 12%,transparent 76%);mask-image:radial-gradient(circle 280px at 50% 78%,#000 12%,transparent 76%)}.kal-roda{width:min(88%,320px);margin-block:8px}}
 
 /* 8. Tanya Jawab — Exact Gapura Sticky 5fr/7fr FAQ + [data-clip] */
-.faq{padding-block:calc(var(--space)*.62)}
+.faq{padding-block:calc(var(--space)*.92)}
 .faq-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(28px,5vw,88px);align-items:start}
 .faq-side{position:sticky;top:calc(var(--header) + 28px);display:flex;flex-direction:column;gap:18px}
 .faq-side .title{font-size:clamp(48px,7vw,112px)}
@@ -364,7 +436,7 @@ main>section{position:relative;overflow-x:clip;scroll-margin-top:calc(var(--head
 @media(max-width:860px){.faq-grid{grid-template-columns:1fr}.faq-side{position:static}.faq-a{padding-right:0}}
 
 /* 9. Contact Person — Exact Gapura .tutup-grid Split Showcase (KONTAK-1..5) */
-.tutup{padding-block:calc(var(--space)*.55)}
+.tutup{padding-block:calc(var(--space)*.82) calc(var(--space)*.96)}
 .tutup-grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:clamp(14px,1.8vw,28px);min-height:clamp(380px,54svh,540px)}
 .tutup-foto{position:relative;border-radius:var(--r-xl);overflow:hidden;background:var(--panel);min-height:280px}
 .tutup-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1}
@@ -400,7 +472,7 @@ main>section{position:relative;overflow-x:clip;scroll-margin-top:calc(var(--head
 .toast{position:fixed;left:50%;bottom:22px;z-index:90;translate:-50% 16px;padding:12px 18px;border-radius:var(--r-sm);background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .3s var(--ease),translate .3s var(--ease)}
 .toast.is-show{opacity:1;translate:-50% 0}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rasa-baris .rasa-nama{opacity:1}.rasa-baris .rasa-foto{clip-path:circle(50%)}.rasa-baris img{transform:none}.motion.rv [data-reveal]:not(.is-in){opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reel-lightbox[open]{animation:none}.step,.step__card,.step__node{opacity:1!important;transform:none!important}.step__meter span{transform:scaleX(1)!important}.steps__spark{display:none!important}.motion.rv [data-reveal]:not(.is-in){opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -414,7 +486,6 @@ main>section{position:relative;overflow-x:clip;scroll-margin-top:calc(var(--head
     <a class="link" href="#kontak">Kontak</a>
   </nav>
   <div class="header-end">
-    <a class="btn btn--sm btn--shop" href="#kontak">Chat WA <b class="hitung">2</b><span class="arr" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10 10 2M4 2h6v6"/></svg></span></a>
     <button id="theme-toggle" class="icon-btn theme-btn" type="button" aria-label="Ganti mode gelap/terang">
       <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
       <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -442,15 +513,6 @@ main>section{position:relative;overflow-x:clip;scroll-margin-top:calc(var(--head
         <p class="hero-studio">Minecraft</p>
       </div>
       <div class="hero-marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <div class="hero-bottom">
-        <div class="person">
-          <img class="person-photo" src="images/02-hero-shortcut.jpg" alt="Mikrofon kondensor studio dengan pencahayaan biru" width="400" height="400" fetchpriority="high">
-          <div class="person-body">
-            <p class="person-name">Tonton shorts</p>
-            <a class="btn btn--sm btn--accent" href="#portofolio">Putar preview<span class="arr" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10 10 2M4 2h6v6"/></svg></span></a>
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -460,20 +522,13 @@ main>section{position:relative;overflow-x:clip;scroll-margin-top:calc(var(--head
     <figure class="about-photo" data-speed=".08"><img decoding="async" src="images/03-tentang-foto.jpg" alt="Headset audio studio biru untuk monitoring suara trailer server Minecraft" width="900" height="1200"></figure>
     <div class="about-copy">
       <h2 class="about-text" data-ink>Di feed TikTok, Reels, dan Shorts, servermu cuma punya tiga detik untuk bikin orang berhenti scroll. Kami berdua — satu editor video, satu voice actor — meramu short video vertikal 9:16 supaya calon pemain langsung penasaran masuk ke servermu.</h2>
-      <div class="team-pills">
-        <span class="chip" aria-pressed="true">Lanser · Editor Video</span>
-        <span class="chip" aria-pressed="false">Fayllora · Voice Actor</span>
-      </div>
-      <div class="about-foot" data-reveal>
-        <p class="about-sign">Tim bloksuara® <span>Short Video Promosi Server Minecraft · Reels, Shorts &amp; TikTok</span></p>
-      </div>
     </div>
   </div>
 </section>
 
 <section id="portofolio" class="hari" aria-labelledby="h-porto">
   <div class="sec-head wrap">
-    <h2 class="judul" id="h-porto">Preview short video 9:16.</h2>
+    <h2 class="judul" id="h-porto">Preview short video.</h2>
   </div>
 
   <div class="momen-daftar wrap" id="porto-list">
@@ -596,35 +651,119 @@ main>section{position:relative;overflow-x:clip;scroll-margin-top:calc(var(--head
   </div>
 </section>
 
-<section id="alur-kerja" class="rasa" aria-labelledby="h-alur">
+<section id="alur-kerja" class="steps" aria-labelledby="h-alur">
   <div class="sec-head wrap">
-    <h2 class="judul" id="h-alur">Alur kerja utuh.</h2>
+    <h2 class="judul" id="h-alur">Alur kerja.</h2>
   </div>
-  <ol class="rasa-daftar">
-    <li class="rasa-baris is-on"><h3 class="rasa-nama"><small>01</small>Diskusi &amp; Brief</h3><div class="rasa-foto"><img decoding="async" src="images/16-alur-01-diskusi.jpg" alt="Tahap pertama: diskusi dan brief server" width="600" height="600"></div><p class="rasa-ket">Kamu kirim gambaran server (tema, fitur unggulan, target platform Reels/TikTok/Shorts, dan durasi short) lewat WhatsApp atau Discord.</p></li>
-    <li class="rasa-baris"><h3 class="rasa-nama"><small>02</small>Naskah &amp; Voice Over</h3><div class="rasa-foto"><img decoding="async" src="images/17-alur-02-vo.jpg" alt="Tahap kedua: penyusunan naskah dan rekaman voice actor" width="600" height="600"></div><p class="rasa-ket">Tim menyusun draf narasi singkat yang kuat di 3 detik awal. Setelah teks kamu setujui, voice actor merekam suara sesuai karakter servermu.</p></li>
-    <li class="rasa-baris"><h3 class="rasa-nama"><small>03</small>Footage &amp; Editing</h3><div class="rasa-foto"><img decoding="async" src="images/18-alur-03-editing.jpg" alt="Tahap ketiga: pengambilan cuplikan dan editing 9:16" width="600" height="600"></div><p class="rasa-ket">Editor mengambil cuplikan Replay Mod atau mengolah rekamanmu ke rasio 9:16, lalu menyatukan voice over, musik, efek suara, dan subtitle.</p></li>
-    <li class="rasa-baris"><h3 class="rasa-nama"><small>04</small>Preview &amp; Final</h3><div class="rasa-foto"><img decoding="async" src="images/19-alur-04-final.jpg" alt="Tahap keempat: preview, revisi ringan, dan serah terima video" width="600" height="600"></div><p class="rasa-ket">Kamu cek tautan preview short video bareng tim. Setelah penyesuaian ringan beres, berkas final 9:16 langsung kamu terima dan siap upload.</p></li>
-  </ol>
+  <div class="steps__wrap">
+    <svg class="steps__line" aria-hidden="true">
+      <defs>
+        <linearGradient id="steps-beam-grad" gradientUnits="userSpaceOnUse" x1="0" y1="300" x2="1200" y2="0">
+          <stop offset="0%" stop-color="#2563eb"/>
+          <stop offset="55%" stop-color="#38bdf8"/>
+          <stop offset="100%" stop-color="#93c5fd"/>
+        </linearGradient>
+      </defs>
+      <path class="steps__rail" d=""/>
+      <path class="steps__glow" d=""/>
+      <path class="steps__beam" d=""/>
+      <g class="steps__spark">
+        <circle class="steps__spark-halo" r="10" cx="0" cy="0"/>
+        <circle class="steps__spark-core" r="4" cx="0" cy="0"/>
+      </g>
+    </svg>
+    <ol class="steps__list">
+      <li class="step" style="--i:0;--n:4;--p:25%">
+        <div class="step__anchor" aria-hidden="true">
+          <span class="step__node">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3v-7a8 8 0 1 1 18-4Z"/><path d="M8.5 11.5h7M8.5 14.5h4.5"/></svg>
+          </span>
+          <span class="step__stem"></span>
+        </div>
+        <article class="step__card">
+          <div class="step__top">
+            <span class="step__idx">01</span>
+            <span class="step__tag">Langkah 01</span>
+          </div>
+          <h3>Diskusi &amp; Brief</h3>
+          <p>Kamu kirim gambaran server (tema, fitur unggulan, target platform Reels/TikTok/Shorts, dan durasi short) lewat WhatsApp atau Discord.</p>
+          <div class="step__meter" aria-hidden="true"><span></span></div>
+        </article>
+      </li>
+      <li class="step" style="--i:1;--n:4;--p:50%">
+        <div class="step__anchor" aria-hidden="true">
+          <span class="step__node">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg>
+          </span>
+          <span class="step__stem"></span>
+        </div>
+        <article class="step__card">
+          <div class="step__top">
+            <span class="step__idx">02</span>
+            <span class="step__tag">Langkah 02</span>
+          </div>
+          <h3>Naskah &amp; Voice Over</h3>
+          <p>Tim menyusun draf narasi singkat yang kuat di 3 detik awal. Setelah teks kamu setujui, voice actor merekam suara sesuai karakter servermu.</p>
+          <div class="step__meter" aria-hidden="true"><span></span></div>
+        </article>
+      </li>
+      <li class="step" style="--i:2;--n:4;--p:75%">
+        <div class="step__anchor" aria-hidden="true">
+          <span class="step__node">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M8 5v14M16 5v14M3 10h5M16 10h5M3 14h5M16 14h5"/></svg>
+          </span>
+          <span class="step__stem"></span>
+        </div>
+        <article class="step__card">
+          <div class="step__top">
+            <span class="step__idx">03</span>
+            <span class="step__tag">Langkah 03</span>
+          </div>
+          <h3>Footage &amp; Editing</h3>
+          <p>Editor mengambil cuplikan Replay Mod atau mengolah rekamanmu ke rasio 9:16, lalu menyatukan voice over, musik, efek suara, dan subtitle.</p>
+          <div class="step__meter" aria-hidden="true"><span></span></div>
+        </article>
+      </li>
+      <li class="step step--peak" style="--i:3;--n:4;--p:100%">
+        <div class="step__anchor" aria-hidden="true">
+          <span class="step__node">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 9.5 17 19 7.5"/></svg>
+          </span>
+          <span class="step__stem"></span>
+        </div>
+        <article class="step__card">
+          <div class="step__top">
+            <span class="step__idx">04</span>
+            <span class="step__tag">Langkah 04</span>
+          </div>
+          <h3>Preview &amp; Final</h3>
+          <p>Kamu cek tautan preview short video bareng tim. Setelah penyesuaian ringan beres, berkas final 9:16 langsung kamu terima dan siap upload.</p>
+          <div class="step__meter" aria-hidden="true"><span></span></div>
+        </article>
+      </li>
+    </ol>
+  </div>
 </section>
 
 
 <section id="siapkan" class="kal" aria-labelledby="h-brief">
   <div class="kal-panel">
-    <div>
+    <div class="kal-copy">
       <h2 class="judul" id="h-brief">Siapkan brief singkat.</h2>
-      <p class="kal-lede">Belum punya naskah lengkap? Pilih genre server di bawah untuk langsung dapat ringkasan brief yang siap kamu kirim ke WhatsApp atau Discord.</p>
+      <p class="kal-lede">Belum punya naskah lengkap? Pilih jenis promosi di bawah untuk langsung dapat ringkasan brief yang siap kamu kirim ke WhatsApp atau Discord.</p>
 
-      <div class="kal-chips" role="group" aria-label="Pilih genre server Minecraft">
-        <button type="button" class="chip" data-genre="smp" aria-pressed="true">Survival SMP</button>
-        <button type="button" class="chip" data-genre="skyblock" aria-pressed="false">Skyblock</button>
-        <button type="button" class="chip" data-genre="roleplay" aria-pressed="false">Roleplay</button>
-        <button type="button" class="chip" data-genre="pvp" aria-pressed="false">Lifesteal PvP</button>
-        <button type="button" class="chip" data-genre="minigames" aria-pressed="false">Minigames</button>
+      <div class="kal-chips" role="group" aria-label="Pilih jenis promosi short video">
+        <button type="button" class="chip" data-promo="minecraft" aria-pressed="true">Promosi Server Minecraft</button>
+        <button type="button" class="chip" data-promo="hosting" aria-pressed="false">Promosi Server Hosting</button>
       </div>
 
       <div class="kal-hasil" aria-live="polite">
-        <strong id="brief-judul">Survival SMP · Short Video (9:16)</strong>
+        <strong id="brief-judul">Promosi Server Minecraft · Short Video (9:16)</strong>
+        <ul class="kal-points" id="brief-points">
+          <li>Hook 3 detik pembuka + cuplikan Replay Mod fitur unggulan server</li>
+          <li>Narasi voice over Bahasa Indonesia + subtitle besar ramah layar HP</li>
+          <li>Callout IP server (Java/Bedrock) &amp; ajakan gabung yang gampang di-screenshot</li>
+        </ul>
       </div>
 
       <div class="kal-actions">
@@ -633,35 +772,111 @@ main>section{position:relative;overflow-x:clip;scroll-margin-top:calc(var(--head
       </div>
     </div>
 
-    <div class="kal-roda" aria-hidden="true">
-      <div class="kal-jarum"></div>
-      <svg id="roda" viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="180" cy="180" r="168" stroke="rgba(240,246,255,.16)" stroke-width="1.5"/>
-        <circle cx="180" cy="180" r="126" stroke="rgba(240,246,255,.22)" stroke-width="1.5" stroke-dasharray="4 6"/>
-        <circle cx="180" cy="180" r="88" stroke="rgba(56,189,248,.35)" stroke-width="1.5"/>
-        <g id="roda-ticks" stroke="rgba(240,246,255,.35)" stroke-width="1.5">
-          <line x1="180" y1="14" x2="180" y2="28" stroke="#38bdf8" stroke-width="2"/>
-          <line x1="180" y1="14" x2="180" y2="24" transform="rotate(36 180 180)"/>
-          <line x1="180" y1="14" x2="180" y2="28" transform="rotate(72 180 180)" stroke="#38bdf8" stroke-width="2"/>
-          <line x1="180" y1="14" x2="180" y2="24" transform="rotate(108 180 180)"/>
-          <line x1="180" y1="14" x2="180" y2="28" transform="rotate(144 180 180)" stroke="#38bdf8" stroke-width="2"/>
-          <line x1="180" y1="14" x2="180" y2="24" transform="rotate(180 180 180)"/>
-          <line x1="180" y1="14" x2="180" y2="28" transform="rotate(216 180 180)" stroke="#38bdf8" stroke-width="2"/>
-          <line x1="180" y1="14" x2="180" y2="24" transform="rotate(252 180 180)"/>
-          <line x1="180" y1="14" x2="180" y2="28" transform="rotate(288 180 180)" stroke="#38bdf8" stroke-width="2"/>
-          <line x1="180" y1="14" x2="180" y2="24" transform="rotate(324 180 180)"/>
-        </g>
-        <text x="180" y="46" text-anchor="middle" class="raya" data-roda="smp">SMP</text>
-        <text x="307" y="139" text-anchor="middle" transform="rotate(72 307 139)" data-roda="skyblock">SKY</text>
-        <text x="259" y="288" text-anchor="middle" transform="rotate(144 259 288)" data-roda="roleplay">RP</text>
-        <text x="101" y="288" text-anchor="middle" transform="rotate(216 101 288)" data-roda="pvp">PVP</text>
-        <text x="53" y="139" text-anchor="middle" transform="rotate(288 53 139)" data-roda="minigames">MINI</text>
-      </svg>
-    </div>
+    <div class="kal-roda" id="kal-roda" data-mode="minecraft">
+      <button type="button" class="kal-pole kal-pole--top is-on" data-promo-pole="minecraft" aria-label="Pilih Promosi Server Minecraft"><i aria-hidden="true"></i>Server Minecraft</button>
+      <div class="kal-stage" id="kal-stage">
+        <div class="kal-orbit-3d" aria-hidden="true"></div>
+        <svg id="roda" viewBox="0 0 380 380" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="roda-arc-grad" x1="190" y1="36" x2="190" y2="344" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="55%" stop-color="#93c5fd" stop-opacity=".75"/>
+              <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="roda-core-grad" cx="35%" cy="30%" r="72%">
+              <stop offset="0%" stop-color="#1a4282"/>
+              <stop offset="68%" stop-color="#0d2244"/>
+              <stop offset="100%" stop-color="#08152c"/>
+            </radialGradient>
+            <linearGradient id="roda-sweep-grad" x1="190" y1="44" x2="190" y2="190" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity=".28"/>
+              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
 
-    <figure class="kal-foto">
-      <img decoding="async" src="images/20-brief-foto.jpg" alt="Mikrofon studio dan monitor untuk sesi persiapan naskah dan suara" width="800" height="1000">
-    </figure>
+          <!-- Outer architectural degree ring (slow clockwise orbit) -->
+          <g class="roda-ticks-cw">
+            <circle cx="190" cy="190" r="168" stroke="rgba(240,246,255,.12)" stroke-width="1.2"/>
+            <g stroke="rgba(240,246,255,.26)" stroke-width="1.4" stroke-linecap="round">
+              <line x1="190" y1="22" x2="190" y2="31" stroke="#38bdf8"/>
+              <line x1="190" y1="22" x2="190" y2="28" transform="rotate(15 190 190)"/>
+              <line x1="190" y1="22" x2="190" y2="28" transform="rotate(30 190 190)"/>
+              <line x1="190" y1="22" x2="190" y2="30" transform="rotate(45 190 190)"/>
+              <line x1="190" y1="22" x2="190" y2="28" transform="rotate(60 190 190)"/>
+              <line x1="190" y1="22" x2="190" y2="28" transform="rotate(75 190 190)"/>
+              <line x1="190" y1="22" x2="190" y2="31" transform="rotate(90 190 190)" stroke="#38bdf8"/>
+              <line x1="190" y1="22" x2="190" y2="28" transform="rotate(105 190 190)"/>
+              <line x1="190" y1="22" x2="190" y2="28" transform="rotate(120 190 190)"/>
+              <line x1="190" y1="22" x2="190" y2="30" transform="rotate(135 190 190)"/>
+              <line x1="190" y1="22" x2="190" y2="28" transform="rotate(150 190 190)"/>
+              <line x1="190" y1="22" x2="190" y2="28" transform="rotate(165 190 190)"/>
+              <line x1="190" y1="22" x2="190" y2="31" transform="rotate(180 190 190)" stroke="#38bdf8"/>
+              <line x1="190" y1="22" x2="190" y2="28" transform="rotate(195 190 190)"/>
+              <line x1="190" y1="22" x2="190" y2="28" transform="rotate(210 190 190)"/>
+              <line x1="190" y1="22" x2="190" y2="30" transform="rotate(225 190 190)"/>
+              <line x1="190" y1="22" x2="190" y2="28" transform="rotate(240 190 190)"/>
+              <line x1="190" y1="22" x2="190" y2="28" transform="rotate(255 190 190)"/>
+              <line x1="190" y1="22" x2="190" y2="31" transform="rotate(270 190 190)" stroke="#38bdf8"/>
+              <line x1="190" y1="22" x2="190" y2="28" transform="rotate(285 190 190)"/>
+              <line x1="190" y1="22" x2="190" y2="28" transform="rotate(300 190 190)"/>
+              <line x1="190" y1="22" x2="190" y2="30" transform="rotate(315 190 190)"/>
+              <line x1="190" y1="22" x2="190" y2="28" transform="rotate(330 190 190)"/>
+              <line x1="190" y1="22" x2="190" y2="28" transform="rotate(345 190 190)"/>
+            </g>
+          </g>
+
+          <!-- Static subtle crosshairs & inner dashed track -->
+          <line x1="190" y1="42" x2="190" y2="338" stroke="rgba(147,197,253,.12)" stroke-width="1" stroke-dasharray="3 5"/>
+          <line x1="42" y1="190" x2="338" y2="190" stroke="rgba(147,197,253,.1)" stroke-width="1" stroke-dasharray="3 5"/>
+          <circle cx="190" cy="190" r="144" stroke="rgba(240,246,255,.1)" stroke-width="1.5"/>
+          <circle class="roda-inner-ccw" cx="190" cy="190" r="108" stroke="rgba(147,197,253,.24)" stroke-width="1.4" stroke-dasharray="3 7"/>
+          <circle class="roda-pulse" cx="190" cy="190" r="82" stroke="rgba(56,189,248,.34)" stroke-width="1.4"/>
+
+          <!-- 180-deg swinging active radar wedge + luminous orbital arc -->
+          <g class="roda-rotor">
+            <path d="M190 190 L118 65 A144 144 0 0 1 262 65 Z" fill="url(#roda-sweep-grad)"/>
+            <path d="M88 88 A144 144 0 0 1 292 88" stroke="url(#roda-arc-grad)" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M126 60 A144 144 0 0 1 254 60" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+            <line x1="190" y1="46" x2="190" y2="96" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" opacity=".85"/>
+            <circle cx="190" cy="46" r="9" fill="rgba(56,189,248,.22)"/>
+            <circle cx="190" cy="46" r="4.2" fill="#38bdf8" stroke="#f0f6ff" stroke-width="1.5"/>
+          </g>
+
+          <!-- Center machined cobalt glass core -->
+          <circle cx="190" cy="190" r="64" fill="url(#roda-core-grad)" stroke="rgba(147,197,253,.34)" stroke-width="1.5"/>
+          <circle cx="190" cy="190" r="56" stroke="rgba(56,189,248,.22)" stroke-width="1" stroke-dasharray="2 4"/>
+
+          <!-- Emblem 1: Server Minecraft (Isometric Voxel Block + Voice Waveform) -->
+          <g class="roda-emblem roda-emblem--mc" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M190 144 L218 160 L190 176 L162 160 Z" fill="rgba(56,189,248,.16)"/>
+            <path d="M162 160 V192 L190 208 V176" fill="rgba(37,99,235,.16)"/>
+            <path d="M218 160 V192 L190 208" fill="rgba(147,197,253,.1)"/>
+            <path d="M162 171 L172 177 L179 173 L190 182 L201 173 L208 177 L218 171" stroke="#93c5fd" stroke-width="1.4"/>
+            <g fill="#38bdf8" stroke="none">
+              <rect class="roda-bar" x="174" y="222" width="3" height="10" rx="1.5"/>
+              <rect class="roda-bar" x="181" y="218" width="3" height="14" rx="1.5"/>
+              <rect class="roda-bar" x="188.5" y="215" width="3" height="17" rx="1.5"/>
+              <rect class="roda-bar" x="196" y="218" width="3" height="14" rx="1.5"/>
+              <rect class="roda-bar" x="203" y="222" width="3" height="10" rx="1.5"/>
+            </g>
+          </g>
+
+          <!-- Emblem 2: Server Hosting (3-Tier High-Speed Rack Stack + Signal Waves) -->
+          <g class="roda-emblem roda-emblem--host" stroke="#38bdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="160" y="156" width="60" height="17" rx="4" fill="rgba(56,189,248,.14)"/>
+            <rect x="160" y="180" width="60" height="17" rx="4" fill="rgba(37,99,235,.18)"/>
+            <rect x="160" y="204" width="60" height="17" rx="4" fill="rgba(147,197,253,.12)"/>
+            <circle cx="170" cy="164.5" r="2.2" fill="#38bdf8" stroke="none"/>
+            <circle cx="170" cy="188.5" r="2.2" fill="#93c5fd" stroke="none"/>
+            <circle cx="170" cy="212.5" r="2.2" fill="#38bdf8" stroke="none"/>
+            <line x1="179" y1="164.5" x2="210" y2="164.5" stroke="#93c5fd" stroke-width="1.5"/>
+            <line x1="179" y1="188.5" x2="204" y2="188.5" stroke="#93c5fd" stroke-width="1.5"/>
+            <line x1="179" y1="212.5" x2="210" y2="212.5" stroke="#93c5fd" stroke-width="1.5"/>
+          </g>
+        </svg>
+      </div>
+      <button type="button" class="kal-pole kal-pole--bot" data-promo-pole="hosting" aria-label="Pilih Promosi Server Hosting"><i aria-hidden="true"></i>Server Hosting</button>
+    </div>
   </div>
 </section>
 
@@ -803,7 +1018,6 @@ main>section{position:relative;overflow-x:clip;scroll-margin-top:calc(var(--head
 <dialog id="reel-lightbox" class="reel-lightbox" aria-label="Pemutar preview short video">
   <div class="lightbox__frame">
     <div class="lightbox__bar">
-      <span id="lightbox-counter" class="lightbox__counter">01 / 05</span>
       <button id="lightbox-close" class="lightbox__close" type="button" aria-label="Tutup pemutar video">
         <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12"/></svg>
         <span>Tutup</span>
@@ -883,23 +1097,59 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* 2. Mobile Nav & Header Auto-Hide */
+  /* 2. Mobile Nav, Universal Single-Click Anchor Scroll & Header Auto-Hide */
+  let lenisInst = null;
   const menuBtn = document.querySelector('.menu-btn');
   const nav = document.getElementById('site-nav');
+  const closeMenu = () => {
+    if (!header) return;
+    header.classList.remove('is-open');
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+  };
   if (menuBtn && header) {
-    const closeMenu = () => { header.classList.remove('is-open'); menuBtn.setAttribute('aria-expanded', 'false'); };
     menuBtn.addEventListener('click', () => {
       const open = header.classList.toggle('is-open');
       menuBtn.setAttribute('aria-expanded', String(open));
     });
-    nav && nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMenu));
     window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
   }
+  let navScrollLockUntil = 0;
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const hash = a.getAttribute('href');
+    if (!hash || hash === '#') return;
+    const target = document.querySelector(hash);
+    if (!target) return;
+    e.preventDefault();
+    closeMenu();
+    navScrollLockUntil = Date.now() + 1100;
+    if (header) header.classList.remove('is-hidden');
+    const headerH = header ? header.offsetHeight : 64;
+    const offset = hash === '#hero' ? 0 : -(headerH + 8);
+    if (lenisInst) {
+      lenisInst.scrollTo(hash === '#hero' ? 0 : target, {
+        offset,
+        duration: 0.78,
+        force: true,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
+      });
+    } else {
+      const top = hash === '#hero' ? 0 : Math.max(0, target.getBoundingClientRect().top + window.scrollY + offset);
+      window.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
+    }
+    try { history.replaceState(null, '', hash); } catch (_) {}
+  });
   let lastY = window.scrollY;
   window.addEventListener('scroll', () => {
     if (!header || header.classList.contains('is-open')) return;
     const y = window.scrollY;
-    if (y > 140 && y > lastY + 8) header.classList.add('is-hidden');
+    if (Date.now() < navScrollLockUntil || header.matches(':hover')) {
+      header.classList.remove('is-hidden');
+      lastY = y;
+      return;
+    }
+    if (y > 140 && y > lastY + 10) header.classList.add('is-hidden');
     else if (y < lastY - 6 || y < 80) header.classList.remove('is-hidden');
     lastY = y;
   }, { passive: true });
@@ -1066,39 +1316,60 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   cnSteps.forEach((li, i) => li.querySelector('button')?.addEventListener('click', () => setCn(i)));
 
-  /* 7. Brief Helper + Rotating SVG Dial (#siapkan) */
-  const genreData = {
-    smp: { label: 'Survival SMP', deg: 0, hook: 'Hook 3 detik pembuka spawn baru + 2 fitur ekonomi/dungeon + voice over narasi epik + callout IP Java & Bedrock.' },
-    skyblock: { label: 'Skyblock', deg: -72, hook: 'Shot pulau melayang vertikal + highlight custom island/boss + voice over energik + ajakan klaim starter pack.' },
-    roleplay: { label: 'Roleplay', deg: -144, hook: 'Tur cepat kota & sistem pekerjaan in-game + narasi santai ramah komunitas + ajakan gabung Discord server.' },
-    pvp: { label: 'Lifesteal PvP', deg: -216, hook: 'Cut beat-sync aksi duel + countdown jadwal reset + voice actor suara berat kompetitif + IP server besar.' },
-    minigames: { label: 'Minigames', deg: -288, hook: 'Montase 3–4 mode mabar favorit + teks fitur besar ramah HP + narasi ceria untuk ajak teman satu squad.' }
-  };
-  let curGenre = 'smp';
-  const rodaEl = document.getElementById('roda');
-  const briefJudul = document.getElementById('brief-judul');
-  const kalPlat = document.getElementById('kal-plat');
-
-  const getBriefText = () => {
-    const g = genreData[curGenre];
-    return `Halo tim bloksuara®, aku mau diskusi pembuatan short video vertikal 9:16 (Reels, TikTok & YouTube Shorts) buat server Minecraft genre ${g.label}. Rencana fokus: ${g.hook}`;
-  };
-  const renderBrief = () => {
-    const g = genreData[curGenre];
-    if (briefJudul) briefJudul.textContent = `${g.label} · Short Video (9:16)`;
-    if (kalPlat) kalPlat.textContent = g.label;
-    if (rodaEl) {
-      rodaEl.style.transform = `rotate(${g.deg}deg)`;
-      rodaEl.querySelectorAll('[data-roda]').forEach((t) => t.classList.toggle('raya', t.dataset.roda === curGenre));
+  /* 7. Brief Helper + 2-Mode Kinetic Prismarine Orbital Ring (#siapkan) */
+  const promoData = {
+    minecraft: {
+      label: 'Promosi Server Minecraft',
+      hook: 'hook 3 detik pembuka, cuplikan Replay Mod fitur unggulan server, narasi voice over Bahasa Indonesia, subtitle ramah layar HP, dan callout IP server.',
+      points: [
+        'Hook 3 detik pembuka + cuplikan Replay Mod fitur unggulan server',
+        'Narasi voice over Bahasa Indonesia + subtitle besar ramah layar HP',
+        'Callout IP server (Java/Bedrock) & ajakan gabung yang gampang di-screenshot'
+      ]
+    },
+    hosting: {
+      label: 'Promosi Server Hosting',
+      hook: 'hook 3 detik solusi lag & downtime, sorotan performa hardware dan kemudahan panel hosting, narasi voice over persuasif, subtitle bersih, dan ajakan promo/order.',
+      points: [
+        'Hook 3 detik masalah lag/downtime + sorotan performa hardware server',
+        'Visual panel hosting bersih & narasi voice over persuasif tanpa kaku',
+        'Callout kode promo atau tautan order yang jelas di akhir short video'
+      ]
     }
   };
-  document.querySelectorAll('[data-genre]').forEach((b) => {
-    b.addEventListener('click', () => {
-      curGenre = b.dataset.genre;
-      document.querySelectorAll('[data-genre]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      renderBrief();
+  let curPromo = 'minecraft';
+  const kalRoda = document.getElementById('kal-roda');
+  const kalStage = document.getElementById('kal-stage');
+  const briefJudul = document.getElementById('brief-judul');
+  const briefPoints = document.getElementById('brief-points');
+
+  const getBriefText = () => {
+    const p = promoData[curPromo];
+    return `Halo tim bloksuara®, aku mau diskusi pembuatan short video vertikal 9:16 (Reels, TikTok & YouTube Shorts) untuk ${p.label}. Fokus yang ingin ditonjolkan: ${p.hook}`;
+  };
+  const setPromo = (mode) => {
+    if (!promoData[mode]) return;
+    curPromo = mode;
+    const p = promoData[curPromo];
+    if (briefJudul) briefJudul.textContent = `${p.label} · Short Video (9:16)`;
+    if (briefPoints) briefPoints.innerHTML = p.points.map((t) => `<li>${t}</li>`).join('');
+    if (kalRoda) kalRoda.dataset.mode = curPromo;
+    document.querySelectorAll('[data-promo]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.promo === curPromo)));
+    document.querySelectorAll('[data-promo-pole]').forEach((x) => x.classList.toggle('is-on', x.dataset.promoPole === curPromo));
+  };
+  document.querySelectorAll('[data-promo]').forEach((b) => b.addEventListener('click', () => setPromo(b.dataset.promo)));
+  document.querySelectorAll('[data-promo-pole]').forEach((b) => b.addEventListener('click', () => setPromo(b.dataset.promoPole)));
+  if (kalRoda && kalStage && !reduced && window.matchMedia('(hover: hover)').matches) {
+    kalRoda.addEventListener('pointermove', (e) => {
+      const r = kalRoda.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      kalStage.style.transform = `rotateY(${(nx * 14).toFixed(2)}deg) rotateX(${(-ny * 14).toFixed(2)}deg)`;
     });
-  });
+    kalRoda.addEventListener('pointerleave', () => {
+      kalStage.style.transform = 'rotateY(0deg) rotateX(0deg)';
+    });
+  }
   const copyText = (txt, okMsg) => {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(txt).then(() => showToast(okMsg)).catch(() => showToast(okMsg));
@@ -1145,6 +1416,59 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  /* 9b. Alur Kerja Ascending Prismarine SVG Curve Builder */
+  const stepsSec = document.getElementById('alur-kerja');
+  const buildStepsPath = () => {
+    if (!stepsSec) return;
+    const wrap = stepsSec.querySelector('.steps__wrap');
+    const rail = stepsSec.querySelector('.steps__rail');
+    const glow = stepsSec.querySelector('.steps__glow');
+    const beam = stepsSec.querySelector('.steps__beam');
+    const grad = stepsSec.querySelector('#steps-beam-grad');
+    const items = Array.from(stepsSec.querySelectorAll('.step'));
+    if (!wrap || !beam || !items.length) return;
+    const at = (el) => {
+      let x = el.offsetWidth / 2;
+      let y = el.offsetHeight / 2;
+      for (let n = el; n && n !== wrap; n = n.offsetParent) {
+        x += n.offsetLeft;
+        y += n.offsetTop;
+      }
+      return [x, y];
+    };
+    const box = { width: wrap.clientWidth, height: wrap.clientHeight };
+    const pts = items.map((s) => at(s.querySelector('.step__node') || s));
+    const a = pts[0];
+    const z = pts[pts.length - 1];
+    const isCol = pts.length < 2 || Math.abs(z[0] - a[0]) < 16;
+    let d = '';
+    if (isCol) {
+      const topY = Math.max(8, a[1] - 24);
+      const botY = Math.min(box.height - 6, z[1] + 54);
+      d = `M${a[0].toFixed(1)} ${topY.toFixed(1)} L${z[0].toFixed(1)} ${botY.toFixed(1)}`;
+      if (grad) {
+        grad.setAttribute('x1', a[0].toFixed(1));
+        grad.setAttribute('y1', topY.toFixed(1));
+        grad.setAttribute('x2', z[0].toFixed(1));
+        grad.setAttribute('y2', botY.toFixed(1));
+      }
+    } else {
+      const y = a[1];
+      d = `M0 ${y.toFixed(1)} L${box.width.toFixed(1)} ${y.toFixed(1)}`;
+      if (grad) {
+        grad.setAttribute('x1', '0');
+        grad.setAttribute('y1', y.toFixed(1));
+        grad.setAttribute('x2', box.width.toFixed(1));
+        grad.setAttribute('y2', y.toFixed(1));
+      }
+    }
+    if (rail) rail.setAttribute('d', d);
+    if (glow) glow.setAttribute('d', d);
+    beam.setAttribute('d', d);
+  };
+  buildStepsPath();
+  window.addEventListener('resize', buildStepsPath);
+
   /* 10. Motion System — Exact Gapura GSAP 3.13 + ScrollTrigger + Lenis + IO */
   const initMotion = () => {
     const canPinHero = window.matchMedia('(min-height: 641px)').matches;
@@ -1154,46 +1478,33 @@ document.addEventListener('DOMContentLoaded', () => {
     if (reduced || !window.gsap || !window.ScrollTrigger) {
       root.classList.remove('motion');
       if (flightTo) flightTo.style.opacity = '1';
-      document.querySelectorAll('.rasa-baris').forEach((el) => el.classList.add('is-on'));
+      buildStepsPath();
+      if (stepsSec) stepsSec.querySelectorAll('.step').forEach((s) => s.classList.add('is-lit'));
       return;
     }
 
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.addEventListener('refreshInit', buildStepsPath);
 
     // Lenis smooth scroll synced with GSAP ticker
     if (window.Lenis) {
-      const lenis = new Lenis({ lerp: 0.11, smoothWheel: true });
-      lenis.on('scroll', ScrollTrigger.update);
-      gsap.ticker.add((time) => lenis.raf(time * 1000));
+      lenisInst = new Lenis({ lerp: 0.11, smoothWheel: true });
+      lenisInst.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((time) => lenisInst.raf(time * 1000));
       gsap.ticker.lagSmoothing(0);
-      document.addEventListener('lightbox:open', () => lenis.stop());
-      document.addEventListener('lightbox:close', () => lenis.start());
+      document.addEventListener('lightbox:open', () => lenisInst.stop());
+      document.addEventListener('lightbox:close', () => lenisInst.start());
     }
 
-    // Hero Wordmark Flight + Split Prismarine Gateway Zoom (only when tall enough to pin)
+    // Hero Wordmark Dissolve Behind 3D Gapura + Split Prismarine Gateway Zoom (strictly clipped inside hero frame, zero top-bar leak)
     const hero = document.querySelector('.hero');
     const wm = document.querySelector('[data-flight-from]');
     if (hero && canPinHero) {
-      let flightDelta = { x: 0, y: 0, scale: 1 };
-      const stage = hero.querySelector('.hero-stage');
-      const measureFlight = () => {
-        if (!wm || !flightTo || !stage || !header) return;
-        const prev = wm.style.transform;
-        wm.style.transform = 'none';
-        const a = wm.getBoundingClientRect();
-        const s = stage.getBoundingClientRect();
-        const b = flightTo.getBoundingClientRect();
-        const h = header.getBoundingClientRect();
-        wm.style.transform = prev;
-        flightDelta = {
-          x: (b.left - h.left) - (a.left - s.left),
-          y: (b.top - h.top) - (a.top - s.top),
-          scale: b.height / (a.height || 1)
-        };
+      const syncHeaderLogo = (prog) => {
+        if (!flightTo) return;
+        flightTo.style.opacity = prog >= 0.42 ? String(Math.min(1, (prog - 0.42) / 0.12)) : '0';
       };
-      measureFlight();
-      ScrollTrigger.addEventListener('refreshInit', measureFlight);
-
+      if (window.scrollY > window.innerHeight * 0.5) syncHeaderLogo(1);
       const heroTl = gsap.timeline({
         scrollTrigger: {
           trigger: hero,
@@ -1201,12 +1512,8 @@ document.addEventListener('DOMContentLoaded', () => {
           end: 'bottom bottom',
           scrub: 0.35,
           invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            if (!wm || !flightTo) return;
-            const landed = self.progress >= 0.54;
-            flightTo.style.opacity = landed ? '1' : '0';
-            wm.style.visibility = landed ? 'hidden' : 'visible';
-          }
+          onUpdate: (self) => syncHeaderLogo(self.progress),
+          onLeave: () => syncHeaderLogo(1)
         }
       });
 
@@ -1214,17 +1521,17 @@ document.addEventListener('DOMContentLoaded', () => {
       heroTl
         .to(window.gapura3d, { e: 1, duration: 1, ease: 'none', onUpdate: () => window.gapura3d.gambar && window.gapura3d.gambar() }, 0)
         .to('.hero-photo', { scale: 1.52, duration: 1, ease: 'sine.in' }, 0)
-        .to('.hero-bottom, .hero-marks, .hero-studio', { opacity: 0, y: 24, duration: 0.25, ease: 'none' }, 0)
+        .to('.hero-marks, .hero-studio', { opacity: 0, y: 20, duration: 0.24, ease: 'none' }, 0)
         .to('.hero-arrive', { opacity: 1, duration: 0.42, ease: 'none' }, 0.54);
 
-      if (wm && flightTo) {
+      if (wm) {
         heroTl.to(wm, {
-          x: () => flightDelta.x,
-          y: () => flightDelta.y,
-          scale: () => flightDelta.scale,
-          duration: 0.54,
-          ease: 'none'
-        }, 0);
+          scale: 0.84,
+          y: 24,
+          opacity: 0,
+          duration: 0.36,
+          ease: 'power2.in'
+        }, 0.04);
       }
     }
 
@@ -1251,16 +1558,61 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    // Alur Kerja 4 tahap circular photo reveal on scroll
-    document.querySelectorAll('.rasa-baris').forEach((row) => {
-      ScrollTrigger.create({
-        trigger: row,
-        start: 'top 78%',
-        end: 'bottom 22%',
-        onEnter: () => row.classList.add('is-on'),
-        onEnterBack: () => row.classList.add('is-on')
-      });
-    });
+    // Alur Kerja 4 tahap: ascending Prismarine beam draw (bottom-left -> top-right) + spark beacon + sequential card reveal
+    if (stepsSec) {
+      buildStepsPath();
+      const wrap = stepsSec.querySelector('.steps__wrap');
+      const beam = stepsSec.querySelector('.steps__beam');
+      const glow = stepsSec.querySelector('.steps__glow');
+      const spark = stepsSec.querySelector('.steps__spark');
+      const stepEls = Array.from(stepsSec.querySelectorAll('.step'));
+      const thresholds = [0.06, 0.30, 0.56, 0.80];
+      if (wrap && beam && stepEls.length) {
+        const len = () => beam.getTotalLength() || 1;
+        const beamPaths = glow ? [beam, glow] : [beam];
+        const updateSpark = (prog) => {
+          const total = len();
+          if (spark && total > 1) {
+            const pt = beam.getPointAtLength(Math.max(0, Math.min(1, prog)) * total);
+            spark.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
+            spark.classList.toggle('is-active', prog > 0.015 && prog < 0.99);
+          }
+          stepEls.forEach((s, i) => s.classList.toggle('is-lit', prog >= thresholds[i]));
+        };
+        const stepsTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: wrap,
+            start: 'top 86%',
+            end: () => (window.innerWidth <= 960 ? 'bottom 78%' : 'top 38%'),
+            scrub: 0.5,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => updateSpark(self.progress)
+          }
+        });
+        stepsTl.fromTo(
+          beamPaths,
+          { strokeDasharray: () => len(), strokeDashoffset: () => len() },
+          { strokeDashoffset: 0, ease: 'none', duration: 1 },
+          0
+        );
+        stepEls.forEach((s, i) => {
+          const node = s.querySelector('.step__node');
+          const card = s.querySelector('.step__card');
+          const stem = s.querySelector('.step__stem');
+          const atTime = thresholds[i];
+          if (node) {
+            stepsTl.fromTo(node, { scale: 0.72, opacity: 0.28 }, { scale: 1, opacity: 1, duration: 0.16, ease: 'back.out(1.6)' }, atTime);
+          }
+          if (stem) {
+            stepsTl.fromTo(stem, { opacity: 0 }, { opacity: 1, duration: 0.14, ease: 'none' }, atTime + 0.04);
+          }
+          if (card) {
+            stepsTl.fromTo(card, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.22, ease: 'power2.out' }, atTime + 0.03);
+          }
+        });
+      }
+      requestAnimationFrame(() => { buildStepsPath(); ScrollTrigger.refresh(); });
+    }
 
     // FAQ [data-clip] gentle horizontal wipe (never leaves invisible items on fast scroll)
     document.querySelectorAll('[data-clip]').forEach((el) => {
